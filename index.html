@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEVECİLER | Terminal Girişi</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+        body {
+            background-color: #0a0a0a;
+            color: #00ff41;
+            font-family: 'Share+Tech+Mono', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-transform: uppercase;
+        }
+
+        /* Arka plan tarama çizgisi efekti */
+        body::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        .login-container {
+            border: 1px solid #00ff41;
+            padding: 40px;
+            background: rgba(0, 20, 0, 0.9);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+            position: relative;
+            z-index: 3;
+            width: 350px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            letter-spacing: 5px;
+            text-shadow: 0 0 10px #00ff41;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.8rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            font-family: 'Share+Tech+Mono', monospace;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            background: rgba(0, 255, 65, 0.1);
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #00ff41;
+            border: none;
+            color: #000;
+            font-family: 'Share+Tech+Mono', monospace;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #003b00;
+            color: #00ff41;
+            box-shadow: 0 0 15px #00ff41;
+        }
+
+        .footer-text {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 20px;
+            opacity: 0.6;
+        }
+
+        /* Yanıp sönen imleç efekti */
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background: #00ff41;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>DEVECİLER<span class="cursor"></span></h1>
+        
+        <form action="#">
+            <div class="input-group">
+                <label>Erişim Kodu:</label>
+                <input type="text" placeholder="USER_ID" required>
+            </div>
+            
+            <div class="input-group">
+                <label>Güvenlik Anahtarı:</label>
+                <input type="password" placeholder="********" required>
+            </div>
+            
+            <button type="submit">SİSTEME SIZ</button>
+        </form>
+
+        <div class="footer-text">
+            [DURUM: BAĞLANTI BEKLENİYOR...]<br>
+            SECURE ACCESS ONLY
+        </div>
+    </div>
+
+</body>
+</html>
